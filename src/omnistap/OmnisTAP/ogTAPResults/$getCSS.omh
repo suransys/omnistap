@@ -10,11 +10,19 @@ Text:width: 10%
 Text:}
 Text:.[$cinst.$_getHTMLClassForOutcome()].[$cinst.$_getHTMLClassForPassing()] {
 Text:background-color: #CCFF99;
-Text:color: black;
+If sys(253)
+	Text:color: black;
+Else
+	Text:color: white;
+End If
 Text:}
 Text:.[$cinst.$_getHTMLClassForOutcome()].[$cinst.$_getHTMLClassForFailure()] {
 Text:background-color: #FF6666;
-Text:color: black;
+If sys(253)
+	Text:color: black;
+Else
+	Text:color: white;
+End If
 Text:}
 # Style the summary
 Text:.[$cinst.$_getHTMLClassForSummary()] td {
@@ -25,10 +33,18 @@ Text:.[$cinst.$_getHTMLClassForSummary()].[$cinst.$_getHTMLClassForMethod()] .[$
 Text:font-size: 1.1em;
 Text:}
 Text:.[$cinst.$_getHTMLClassForMethod()].wrapper {
-Text:border-top: 1px solid black;
+If sys(253)
+	Text: border-top: 1px solid white;
+Else
+	Text:border-top: 1px solid black;
+End If
 Text:}
 Text:.[$cinst.$_getHTMLClassForMethod()].wrapper:last-child {
-Text:border-bottom: 1px solid black;
+If sys(253)
+	Text: border-bottom: 1px solid white;
+Else
+	Text:border-bottom: 1px solid black;
+End If
 Text:}
 # Indent the method context
 Text:.[$cinst.$_getHTMLClassForMethod()] .results .[$cinst.$_getHTMLClassForDescription()] {
@@ -48,7 +64,11 @@ Text:background: #DDDDDD;
 Text:padding: 10px;
 Text:margin-right: -10px;
 Text:font-family: monospace;
-Text:color: black;
+If sys(253)
+	Text:color: white;
+Else
+	Text:color: black;
+End If
 Text:}
 # Footer
 Text:.[$cinst.$_getHTMLClassForFooter()] {

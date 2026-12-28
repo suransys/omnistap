@@ -1,0 +1,27 @@
+Calculate fullName as pirMethod.$fullname
+Do split(fullName,'.') Returns pathList
+Calculate libraryName as pathList.3.value
+Calculate objName as pathList.5.value
+Calculate methodName as pathList.7.value
+Calculate methodName as replaceall(methodName,'//','')
+
+# Fill ilTests like $run does: test description and the unit/integration timing check read ObjectName, Method and Type (same prefix rule as ogTAPSuper.$getTestList)
+Do ilTests.$cols.$add('ObjectName',kCharacter,kSimplechar,255)
+Do ilTests.$cols.$add('Method',kCharacter,kSimplechar,255)
+Do ilTests.$cols.$add('Type',kCharacter,kSimplechar,20)
+Do ilTests.$add(objName,methodName,pick(mid(methodName,1,3)='$i_','Unit','Integration'))
+Calculate ilTests.$line as 1
+
+Do $libs.$findname(libraryName).$objects.$findname(objName) Returns lirTestClass
+Do iirTaskForTesting.$instantiateTestClass(lirTestClass) Returns iorTest
+Do iorTest.$setManager($cinst.$objref)
+Do iorTest.$setCurrentTest(methodName)
+
+Do $cinst.$_setup()
+
+Do iorTest.[methodName]
+
+Do $cinst.$_teardown()
+
+
+Quit method icTAP

@@ -1,1 +1,2 @@
-Do $cinst.$addDiagnostic(pcMessage,pcType)
+# Runner messages can contain window titles and other application state.
+Do $cinst.$addDiagnostic(pcMessage,pcType,kTrue)

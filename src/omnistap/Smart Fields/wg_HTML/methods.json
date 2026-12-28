@@ -68,6 +68,7 @@
 	},
 	{
 		"name": "$_getStyleElement",
+		"desc": "Combines the HTML window styles with the current Omnis dark mode setting.",
 		"order": 7,
 		"pvardefs": [
 

@@ -1,6 +1,7 @@
 [
 	{
 		"name": "$construct",
+		"desc": "Initializes the manager with optional headless execution.",
 		"order": 1,
 		"pvardefs": [
 			{
@@ -10,6 +11,16 @@
 				"subtype": "kSimplechar",
 				"sublen": 100000000,
 				"param": 1
+			},
+			{
+				"name": "pbHeadless",
+				"order": 4,
+				"type": "kBoolean",
+				"subtype": 0,
+				"sublen": 0,
+				"param": 2,
+				"initval": "kFalse",
+				"desc": "Set to true for callers without an OmnisTAP task or test window."
 			}
 		],
 		"lvardefs": [
@@ -286,6 +297,7 @@
 	},
 	{
 		"name": "$addDiagnostic",
+		"desc": "Keeps the TAP log intact and forwards explicit test diagnostics to an opted-in task.",
 		"order": 21,
 		"pvardefs": [
 			{
@@ -303,6 +315,16 @@
 				"subtype": "kSimplechar",
 				"sublen": 100000000,
 				"param": 2
+			},
+			{
+				"name": "pbInternal",
+				"order": 4,
+				"type": "kBoolean",
+				"subtype": 0,
+				"sublen": 0,
+				"param": 3,
+				"initval": "kFalse",
+				"desc": "Internal runner notices are excluded from the optional test report."
 			}
 		],
 		"lvardefs": [
@@ -317,6 +339,7 @@
 	},
 	{
 		"name": "$addTestResult",
+		"desc": "Records a TAP result and lets the test task capture failed checks while the caller is active.",
 		"order": 22,
 		"pvardefs": [
 			{
@@ -520,6 +543,7 @@
 	},
 	{
 		"name": "$_getOpenWindows",
+		"desc": "Lists open windows when the runtime supplies window columns.",
 		"order": 32,
 		"pvardefs": [
 
@@ -566,6 +590,7 @@
 	},
 	{
 		"name": "$_setupTestRunLog",
+		"desc": "Starts test logging without requiring a window in headless mode.",
 		"order": 36,
 		"pvardefs": [
 
@@ -576,6 +601,7 @@
 	},
 	{
 		"name": "$_setupTestCase",
+		"desc": "Resets TAP results and diagnostic data for one test method.",
 		"order": 37,
 		"pvardefs": [
 
@@ -613,6 +639,7 @@
 	},
 	{
 		"name": "$_teardown",
+		"desc": "Notifies the test task once after timing and all cleanup checks are complete.",
 		"order": 40,
 		"pvardefs": [
 
@@ -739,6 +766,7 @@
 	},
 	{
 		"name": "$_teardownTestRunLog",
+		"desc": "Finishes test logging without requiring a window in headless mode.",
 		"order": 45,
 		"pvardefs": [
 
@@ -1015,6 +1043,7 @@
 	},
 	{
 		"name": "$_generateNotice",
+		"desc": "Marks runner messages as internal so only explicit diagnostics reach the reporting task.",
 		"order": 59,
 		"pvardefs": [
 			{
@@ -1157,6 +1186,72 @@
 		],
 		"lvardefs": [
 
+		]
+	},
+	{
+		"name": "$runTestMethod",
+		"order": 65,
+		"desc": "Runs a single test method with setup and teardown and returns its TAP output.",
+		"pvardefs": [
+			{
+				"name": "pirMethod",
+				"order": 1,
+				"type": "kItemref",
+				"subtype": "",
+				"sublen": 0,
+				"param": 1,
+				"desc": "Reference to the test method to execute."
+			}
+		],
+		"lvardefs": [
+			{
+				"name": "lirTestClass",
+				"order": 2,
+				"type": "kItemref",
+				"subtype": "$libs.lib.$objects.object",
+				"sublen": 0,
+				"desc": "Class containing the requested test method."
+			},
+			{
+				"name": "libraryName",
+				"order": 3,
+				"type": "kCharacter",
+				"subtype": "kSimplechar",
+				"sublen": 100000000,
+				"desc": "Library that owns the test class."
+			},
+			{
+				"name": "fullName",
+				"order": 4,
+				"type": "kCharacter",
+				"subtype": "kSimplechar",
+				"sublen": 100000000,
+				"desc": "Full notation path of the requested method."
+			},
+			{
+				"name": "pathList",
+				"order": 5,
+				"type": "kList",
+				"subtype": "",
+				"sublen": 0,
+				"desc": "Path elements used to identify the test."
+			},
+			{
+				"name": "objName",
+				"order": 6,
+				"type": "kCharacter",
+				"subtype": "kSimplechar",
+				"sublen": 100000000,
+				"desc": "Test class name for the TAP description."
+			},
+			{
+				"name": "methodName",
+				"order": 7,
+				"type": "kCharacter",
+				"subtype": "kSimplechar",
+				"sublen": 100000000,
+				"desc": "Method name without notation delimiters."
+			}
 		]
 	}
 ]

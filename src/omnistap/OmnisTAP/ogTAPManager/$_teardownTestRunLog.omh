@@ -4,4 +4,6 @@ If $cinst.$isRunningFromCLI()
 End If
 
 Do $cinst.$_generateNotice(con(iiDurationMilliseconds," ms"),"Footer")
-Do $cinst.$_getTestWindow().$logTestFinished(ilTests)
+If not(ibHeadless)
+	Do $cinst.$_getTestWindow().$logTestFinished(ilTests)
+End If

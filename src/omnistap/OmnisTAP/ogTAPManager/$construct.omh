@@ -1,4 +1,5 @@
 Calculate icLibraryName as pcLibraryName
+Calculate ibHeadless as pbHeadless
 Do loTAPUtils.$getTaskForTesting(pcLibraryName) Returns iirTaskForTesting
 
 Do $cinst.$_defineLists()
@@ -17,6 +18,9 @@ End If
 Calculate iiMaxMilliseconds_Unit as iiMaxMilliseconds_Unit*lnTestTimingMultiplier
 Calculate iiMaxMilliseconds_Integration as iiMaxMilliseconds_Integration*lnTestTimingMultiplier
 
-Do uoLog.$notice(con("Test timing multiplier is set to ",lnTestTimingMultiplier))
-Do uoLog.$notice(con("Max timing for unit tests: ",iiMaxMilliseconds_Unit))
-Do uoLog.$notice(con("Max timing for integration tests: ",iiMaxMilliseconds_Integration))
+# Headless runs (e.g. MCP test_method) execute outside the OmnisTAP task, so the task variable uoLog does not exist there
+If not(ibHeadless)
+	Do uoLog.$notice(con("Test timing multiplier is set to ",lnTestTimingMultiplier))
+	Do uoLog.$notice(con("Max timing for unit tests: ",iiMaxMilliseconds_Unit))
+	Do uoLog.$notice(con("Max timing for integration tests: ",iiMaxMilliseconds_Integration))
+End If

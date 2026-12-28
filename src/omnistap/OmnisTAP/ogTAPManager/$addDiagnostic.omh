@@ -1,3 +1,12 @@
-Do $cinst.$_getTestWindow().$diag(pcDiagnostic,pcType)
+If not(ibHeadless)
+	Do $cinst.$_getTestWindow().$diag(pcDiagnostic,pcType)
+End If
 
 Calculate icTAP as con(icTAP,pick(isclear(icTAP),$cinst.$_getTAPNewline()),"# ",pcDiagnostic)
+
+# Keep explicit test diagnostics in order, including messages before the first failure.
+If not(pbInternal)
+	If iirTaskForTesting.['$collectTAPDiagnostic'].$cando()
+		Do iirTaskForTesting.['$collectTAPDiagnostic'](ilTestDiagnostics,pcDiagnostic,iiTestNumber)
+	End If
+End If

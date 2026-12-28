@@ -1,8 +1,11 @@
 Do $iwindows.$makelist($ref.$name,$ref.$class().$name,$ref.$title) Returns llOpenWindows
-Calculate llOpenWindows.$cols.1.$name as "Name"
-Calculate llOpenWindows.$cols.2.$name as "Class"
-Calculate llOpenWindows.$cols.3.$name as "Title"
+# Without any open window (e.g. headless runs from a remote task) $makelist returns a list without columns
+If llOpenWindows.$colcount>=3
+	Calculate llOpenWindows.$cols.1.$name as "Name"
+	Calculate llOpenWindows.$cols.2.$name as "Class"
+	Calculate llOpenWindows.$cols.3.$name as "Title"
 
-Do llOpenWindows.$sort($ref.Name)
+	Do llOpenWindows.$sort($ref.Name)
+End If
 
 Quit method llOpenWindows

@@ -15,6 +15,15 @@
 			"sublen": 0
 		},
 		{
+			"name": "ibHeadless",
+			"order": 62,
+			"type": "kBoolean",
+			"subtype": 0,
+			"sublen": 0,
+			"initval": "kFalse",
+			"desc": "Skip the test window and task logger when running a single test without a UI."
+		},
+		{
 			"name": "ibRunStartupAndShutdown",
 			"order": 3,
 			"type": "kBoolean",
@@ -90,6 +99,14 @@
 			"type": "kInteger",
 			"subtype": "k32bitint",
 			"sublen": 0
+		},
+		{
+			"name": "iiFailureCount",
+			"order": 60,
+			"type": "kInteger",
+			"subtype": "k32bitint",
+			"sublen": 0,
+			"desc": "Number of failed checks in the current test, including repetitions."
 		},
 		{
 			"name": "iiIntegrationTests",
@@ -171,6 +188,14 @@
 			"sublen": 0
 		},
 		{
+			"name": "ilFailureDetails",
+			"order": 59,
+			"type": "kList",
+			"subtype": "",
+			"sublen": 0,
+			"desc": "Optional failure details returned by the test task for the current test."
+		},
+		{
 			"name": "ilMocks",
 			"order": 10,
 			"type": "kList",
@@ -183,6 +208,14 @@
 			"type": "kList",
 			"subtype": "",
 			"sublen": 0
+		},
+		{
+			"name": "ilTestDiagnostics",
+			"order": 61,
+			"type": "kList",
+			"subtype": "",
+			"sublen": 0,
+			"desc": "Explicit diagnostics for the current test, filtered by the test task."
 		},
 		{
 			"name": "ilTests",

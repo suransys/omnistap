@@ -1,2 +1,6 @@
 Calculate icTAP as ""
 Calculate iiTestNumber as 0
+# Keep failure state local to this test even if the previous run was interrupted.
+Calculate iiFailureCount as 0
+Do ilFailureDetails.$clear()
+Do ilTestDiagnostics.$clear()

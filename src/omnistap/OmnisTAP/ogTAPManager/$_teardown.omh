@@ -7,3 +7,20 @@ Do $cinst.$_teardownTimings()
 Do $cinst.$_teardownTestRunLog()
 Do $cinst.$_teardownTestCase()
 Do $cinst.$_teardownOpenWindows()
+
+# Notify the test task only after timing and all cleanup checks are complete.
+If ibCurrentTestPassed=kFalse
+	If iirTaskForTesting.['$onTAPTestFailed'].$cando()
+		# Preserve the single-argument callback for tasks without diagnostic support.
+		If iirTaskForTesting.['$collectTAPDiagnostic'].$cando()
+			Do iirTaskForTesting.['$onTAPTestFailed']($cinst.$_getTestDescription(),ilFailureDetails,ilTests.Type,iiDurationMilliseconds,iiTestNumber,iiFailureCount,ilTestDiagnostics)
+		Else If iirTaskForTesting.['$collectTAPFailure'].$cando()
+			Do iirTaskForTesting.['$onTAPTestFailed']($cinst.$_getTestDescription(),ilFailureDetails,ilTests.Type,iiDurationMilliseconds,iiTestNumber,iiFailureCount)
+		Else
+			Do iirTaskForTesting.['$onTAPTestFailed']($cinst.$_getTestDescription())
+		End If
+	End If
+End If
+# A successful test may have produced diagnostics too. Always release both lists.
+Do ilFailureDetails.$clear()
+Do ilTestDiagnostics.$clear()

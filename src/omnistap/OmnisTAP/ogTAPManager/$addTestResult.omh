@@ -1,7 +1,10 @@
-Do $cinst.$_getTestWindow().$log(pbPass,pcMessage,pcTestDescription)
+If not(ibHeadless)
+	Do $cinst.$_getTestWindow().$log(pbPass,pcMessage,pcTestDescription)
+End If
 
 Calculate iiTestNumber as iiTestNumber+1
 
+# The task callback must not change the existing TAP output.
 Calculate lcTAPLine as pick(pbPass,"not ok","ok")
 Calculate lcTAPLine as con(lcTAPLine," ",iiTestNumber," ")
 Calculate lcTAPLine as con(lcTAPLine,pcMessage)
@@ -17,4 +20,10 @@ Calculate icTAP as con(icTAP,pick(isclear(icTAP),$cinst.$_getTAPNewline()),lcTAP
 
 If pbPass=kFalse
 	Calculate ibCurrentTestPassed as kFalse
+	# Count all failed checks even if the task limits the number of diagnostic rows.
+	Calculate iiFailureCount as iiFailureCount+1
+	# Only an opted-in task decides what to retain. Do not persist the raw stack.
+	If iirTaskForTesting.['$collectTAPFailure'].$cando()
+		Do iirTaskForTesting.['$collectTAPFailure'](ilFailureDetails,pcMessage,pcTestDescription,iiTestNumber)
+	End If
 End If
